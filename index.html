@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rhee Lab's Meal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">RHEE LAB'S MEAL</p>
+          <h1>Rhee Lab's Meal</h1>
+          <p class="hero-text">
+            한 주의 식사 내역을 색상 카테고리로 정리하고, 익명 프로필과 식사 팟 정보를
+            같이 보면서 점심과 저녁 결정을 빠르게 맞출 수 있게 설계했습니다.
+          </p>
+          <div class="hero-actions">
+            <a href="#calendar" class="button primary">주간 식사 보기</a>
+            <a href="#pods" class="button secondary">팟 정산 확인</a>
+          </div>
+        </div>
+        <section class="hero-panel">
+          <span class="panel-label">이번 주 한눈에</span>
+          <div class="storage-status" id="storageStatus">저장 방식 확인 중</div>
+          <div class="week-metrics">
+            <article>
+              <strong id="mealCount">0</strong>
+              <span>기록된 식사</span>
+            </article>
+            <article>
+              <strong id="memberCount">0</strong>
+              <span>활성 멤버</span>
+            </article>
+            <article>
+              <strong id="podCount">0</strong>
+              <span>정산 대기 팟</span>
+            </article>
+          </div>
+          <div class="legend-inline" id="categoryLegend"></div>
+        </section>
+      </header>
+
+      <main>
+        <section class="section" id="calendar">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">WEEKLY CALENDAR</p>
+              <h2>일주일 식사 캘린더</h2>
+            </div>
+            <div class="week-badge">2026.03.16 - 2026.03.22</div>
+          </div>
+          <div class="control-panel">
+            <div class="panel-copy">
+              <h3>식사 기록 추가</h3>
+              <p>요일, 메뉴, 카테고리, 장소와 참여 인원을 입력해 한 주 식사 기록을 누적합니다.</p>
+            </div>
+            <form id="mealForm" class="form-grid">
+              <label>
+                <span>요일</span>
+                <select name="day" required></select>
+              </label>
+              <label>
+                <span>날짜</span>
+                <input type="text" name="date" placeholder="03.16" required />
+              </label>
+              <label>
+                <span>시간대</span>
+                <input type="text" name="time" placeholder="점심" required />
+              </label>
+              <label>
+                <span>카테고리</span>
+                <select name="category" required></select>
+              </label>
+              <label class="wide">
+                <span>메뉴명</span>
+                <input type="text" name="title" placeholder="예: 제육볶음" required />
+              </label>
+              <label>
+                <span>장소</span>
+                <input type="text" name="location" placeholder="학생회관 1층" required />
+              </label>
+              <label>
+                <span>인원</span>
+                <input type="number" name="members" min="1" value="4" required />
+              </label>
+              <div class="form-actions wide">
+                <button type="submit" class="button primary">식사 기록 저장</button>
+              </div>
+            </form>
+          </div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+        </section>
+
+        <section class="section split-layout" id="profiles">
+          <div>
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">ANON PROFILES</p>
+                <h2>익명 선호도 보드</h2>
+              </div>
+            </div>
+            <div class="control-panel compact">
+              <div class="panel-copy">
+                <h3>익명 프로필 등록</h3>
+                <p>실명 대신 별칭을 사용하고, 선호/기피/알러지 정보를 남겨 메뉴 선정에 반영합니다.</p>
+              </div>
+              <form id="profileForm" class="form-grid">
+                <label>
+                  <span>익명 별칭</span>
+                  <input type="text" name="alias" placeholder="Member K" required />
+                </label>
+                <label>
+                  <span>한줄 성향</span>
+                  <input type="text" name="role" placeholder="매운맛 선호" required />
+                </label>
+                <label class="wide">
+                  <span>먹고 싶은 것</span>
+                  <input type="text" name="wants" placeholder="마라, 초밥, 쌀국수" required />
+                </label>
+                <label class="wide">
+                  <span>못 먹는 것</span>
+                  <input type="text" name="avoids" placeholder="굴, 가지" />
+                </label>
+                <label>
+                  <span>알러지</span>
+                  <input type="text" name="allergy" placeholder="없음" required />
+                </label>
+                <label>
+                  <span>메모</span>
+                  <input type="text" name="note" placeholder="배달 선호" required />
+                </label>
+                <div class="form-actions wide">
+                  <button type="submit" class="button primary">프로필 저장</button>
+                </div>
+              </form>
+            </div>
+            <div class="profile-grid" id="profileGrid"></div>
+          </div>
+          <aside class="preference-panel">
+            <p class="eyebrow">DECISION GUIDE</p>
+            <h3>이번 주 음식 고를 때 우선 고려할 조건</h3>
+            <ul id="preferenceSummary" class="preference-list"></ul>
+          </aside>
+        </section>
+
+        <section class="section" id="pods">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">MEAL PODS</p>
+              <h2>팟 매칭과 정산</h2>
+            </div>
+          </div>
+          <div class="control-panel">
+            <div class="panel-copy">
+              <h3>팟 생성</h3>
+              <p>메뉴별로 참여자를 모으고, 식사 후 총액과 1인 금액을 바로 정리할 수 있습니다.</p>
+            </div>
+            <form id="podForm" class="form-grid">
+              <label>
+                <span>팟 이름</span>
+                <input type="text" name="name" placeholder="예: 돈까스 점심 팟" required />
+              </label>
+              <label>
+                <span>식사 유형</span>
+                <input type="text" name="mealType" placeholder="일식 점심" required />
+              </label>
+              <label>
+                <span>방장</span>
+                <input type="text" name="organizer" placeholder="Member A" required />
+              </label>
+              <label>
+                <span>상태</span>
+                <input type="text" name="status" placeholder="모집중" required />
+              </label>
+              <label class="wide">
+                <span>희망 조건</span>
+                <input type="text" name="wants" placeholder="덜 맵게, 배달 가능" required />
+              </label>
+              <label>
+                <span>참여자</span>
+                <input type="text" name="members" placeholder="Member A, Member B" required />
+              </label>
+              <label>
+                <span>총 금액</span>
+                <input type="number" name="totalAmount" min="0" step="100" placeholder="42000" required />
+              </label>
+              <label>
+                <span>정산 마감</span>
+                <input type="text" name="paymentDue" placeholder="03.19 18:00" required />
+              </label>
+              <div class="form-actions wide">
+                <button type="submit" class="button primary">팟 생성</button>
+              </div>
+            </form>
+          </div>
+          <div class="pod-grid" id="podGrid"></div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>
